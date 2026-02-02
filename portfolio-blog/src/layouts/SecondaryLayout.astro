@@ -1,0 +1,25 @@
+---
+import "../styles/global.css";
+import BlurCircle from "../components/shared/BlurCircle.astro";
+const { pageTitle } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/andy.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+  </head>
+  <body
+    class="bg-midnightteal text-neutral-300 mx-auto font-roboto flex min-h-screen"
+  >
+    <main class="flex-1 flex flex-col">
+      <BlurCircle position="top" color="huntergreen" />
+      <BlurCircle position="bottom" color="seafoamgreen" />
+      <BlurCircle position="top" color="amber" />
+      <slot />
+    </main>
+  </body>
+</html>

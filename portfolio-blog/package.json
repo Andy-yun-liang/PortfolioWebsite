@@ -1,0 +1,35 @@
+{
+  "name": "andys-portfolio",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.2.6",
+    "@astrojs/react": "^4.2.7",
+    "@tailwindcss/vite": "^4.1.6",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "astro": "^5.7.12",
+    "http-server": "^14.1.1",
+    "katex": "^0.16.22",
+    "pnpm": "^10.11.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "remove-trailing-slash": "^0.1.1",
+    "sharp": "^0.34.1",
+    "tailwindcss": "^4.1.6"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "4.6.1"
+  },
+  "devDependencies": {
+    "@astrojs/node": "^9.5.1"
+  }
+}

@@ -1,0 +1,22 @@
+---
+import andysInfo from "../aboutMe/about";
+const contacts = andysInfo.contacts;
+---
+
+<ul role="list" class="flex flex-row items-center gap-4">
+  {contacts.map((contact, index) => (
+    <>
+      <li class="flex items-center">
+        <a href = {contact.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 hover:text-yellow-300 cursor-pointer"
+        >
+          <img class="w-6 h-6" src={contact.icon} alt={`${contact.label} icon`} />
+          <span>{contact.label}</span>
+        </a>
+      </li>
+      {index < contacts.length - 1 && <li class="text-xl text-gray-500">/</li>}
+    </>
+  ))}
+</ul>

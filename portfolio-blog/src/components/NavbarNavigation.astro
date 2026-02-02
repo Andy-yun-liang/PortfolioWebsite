@@ -1,0 +1,40 @@
+---
+import removeTrailingSlash from 'remove-trailing-slash';
+const pathname = removeTrailingSlash(Astro.url.pathname);
+---
+
+
+<nav role="navigation">
+    <ul role="list" class="flex flex-row gap-2">
+      <li>
+        <a
+          href="/"
+          class:list={{
+            ["hover:text-yellow-200"]: true,
+            ["text-yellow-300"]: pathname === "/" || pathname ===  "",
+          }}>Home</a
+        >
+      </li>
+      <li>/</li>
+      <li>
+        <a
+          href="/posts"
+          class:list={{
+            ["hover:text-yellow-200"]: true,
+            ["text-yellow-300"]: pathname === "/posts",
+          }}>Posts</a
+        >
+      </li>
+      <li>/</li>
+      <li>
+        <a
+          href="/workspace"
+          class:list={{
+            ["hover:text-yellow-200"]: true,
+            ["text-yellow-300"]: pathname === "/workspace",
+          }}>Login</a
+        >
+      </li>
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,21 @@
+---
+
+
+type Props = {
+  position: "bottom" | "top" | "left";
+  color: String
+};
+
+const { position, color } = Astro.props;
+---
+
+<div
+  class:list={{
+    "fixed pointer-events-none z-0 h-[134px] w-[134px] lg:w-[300px] lg:h-[300px] rounded-full blur-[150px] md:blur-[350px] opacity-20": true,
+    "bg-huntergreen": color === "huntergreen",
+    "bg-seafoam": color === "seafoamgreen",
+    "bg-amber-200":color === "amber",
+    "right-5 top-20": position === "top",
+    "right-0 bottom-0": position === "bottom",
+  }}
+></div>

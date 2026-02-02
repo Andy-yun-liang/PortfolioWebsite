@@ -1,0 +1,40 @@
+---
+
+---
+
+
+<section class="mx-auto w-full max-w-md p-6">
+
+    <form class="mt-6 space-y-4" method="post" action="/login">
+      <div class="space-y-1">
+        <label class="block text-sm text-neutral-200" for="username">Username</label>
+        <input
+          class="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-neutral-100 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-white/20"
+          id="username"
+          name="username"
+          type="text"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="space-y-1">
+        <label class="block text-sm text-neutral-200" for="password">Password</label>
+        <input
+          class="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-neutral-100 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-white/20"
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <button
+        class="w-full rounded-lg bg-white/15 py-2 font-medium text-neutral-50 hover:bg-white/25 transition-colors"
+        type="submit"
+      >
+        Log in
+      </button>
+    </form>
+  </section>

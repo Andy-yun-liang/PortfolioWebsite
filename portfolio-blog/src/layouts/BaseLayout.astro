@@ -1,0 +1,31 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import BlurCircle from "../components/shared/BlurCircle.astro";
+import Footer from "../components/Footer.astro";
+const {pageTitle} = Astro.props;
+
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/andy.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{pageTitle}</title>
+	</head>
+	<body class="bg-midnightteal text-neutral-300 mx-auto font-roboto flex min-h-screen max-w-5xl flex-col gap-9 px-10 py-8 text-sm md:gap-20 md:py-16">
+		<Navbar/>
+		<main class = "flex-1">
+
+			<BlurCircle position="top" color='huntergreen' />
+			<BlurCircle position="bottom" color='seafoamgreen' />
+			<BlurCircle position="top" color='amber'/>
+            <slot/>
+        </main>
+        <Footer/>
+	</body>
+</html>
+
+

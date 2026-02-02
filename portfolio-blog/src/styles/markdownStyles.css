@@ -1,0 +1,55 @@
+h1 {
+  font-size: 2rem;
+  color: white; 
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: white; 
+}
+
+h3 {
+  font-size: 1.25rem;
+  color: white; 
+}
+
+h4 {
+  font-size: 1rem;
+  color: white;
+  padding-bottom: 0.75rem; 
+}
+
+/* Override Markdown list styles */
+.prose ol {
+  list-style-type: decimal; /* Ensure ordered lists use numbers */
+  margin-left: 2rem; /* Set a consistent indentation */
+  padding-left: 0;
+}
+
+.prose ul {
+  list-style-type: disc; /* Ensure unordered lists use bullet points */
+  margin-left: 2rem; /* Set a consistent indentation */
+  padding-left: 0;
+}
+
+.prose li {
+  margin-bottom: 0.5rem; /* Add some spacing between list items */
+}
+
+.prose pre {
+  padding: 1.25rem;               /* Add padding inside code block */
+  border-radius: 0.5rem;       /* Rounded corners */
+  overflow-x: auto;            /* Horizontal scroll if code is wide */
+  font-family: monospace;      /* Use monospace font */
+  font-size: 0.9rem;           /* Slightly smaller font */
+  color: #e0e0e0;              /* Light text color */
+  margin-bottom: 1.25rem;      /* Some space below */
+}
+
+.prose code {
+  padding: 0.15rem 0.2rem;     /* Small horizontal and vertical padding */
+  border-radius: 0.25rem;      /* Rounded corners */
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #f0f0f0;
+}

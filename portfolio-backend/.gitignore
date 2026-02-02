@@ -1,0 +1,46 @@
+# ----------------------
+# Secrets / Environment
+# ----------------------
+.env
+
+# ----------------------
+# Python
+# ----------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+db.env
+# Python version managers
+.python-version
+
+# ----------------------
+# Tooling / Caches
+# ----------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ----------------------
+# Alembic
+# ----------------------
+alembic/__pycache__/
+
+# ----------------------
+# MySQL / Docker volumes
+# ----------------------
+mysql/data/
+
+# ----------------------
+# OS junk
+# ----------------------
+.DS_Store
+Thumbs.db
+

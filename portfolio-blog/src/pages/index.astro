@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import Cards from "../components/Cards.astro";
+import PostCard from "../components/PostCard.astro";
+import { Image } from "astro:assets";
+import myImage from "../assets/AndyL.jpg";
+import andysInfo from "../aboutMe/about";
+import projects from "../aboutMe/projects";
+import "../styles/global.css";
+import SocialMediaLinks from "../components/SocialMediaLinks.astro";
+import ContactSection from "../components/ContactSection"
+const pageTitle = "Andy Liang";
+
+const posts = (await getCollection("posts"))
+  .filter((post) => post.data.isPublish && post.data.pubDate <= new Date())
+  .sort(
+    (first, second) =>
+      second.data.pubDate.getTime() - first.data.pubDate.getTime()
+  );
+---
+
+<BaseLayout pageTitle={pageTitle}>
+  <main class="flex flex-col gap-20">
+    <article class="flex flex-col items-center md:flex-row gap-8 md:gap-12">
+      <Image
+        src={myImage}
+        class="w-1/4 self-center rounded-full shadow-md"
+        alt="Profile Picture"
+        width="500"
+        height="500"
+      />
+
+      <div class="flex flex-col items-start gap-5">
+        <h1 class="text-3xl text-neutral-100">
+          {andysInfo.heading}
+        </h1>
+
+        <p
+          class="w-auto max-w-[60ch] leading-6"
+          set:html={andysInfo.description}
+        />
+
+        <p
+          class="w-auto max-w-[60ch] leading-6"
+          set:html={andysInfo.description2}
+        />
+        <SocialMediaLinks />
+      </div>
+    </article>
+
+    <article class="flex flex-col gap-8">
+      <header class="flex w-full flex-row justify-between gap-2">
+        <h1 class="text-lg text-neutral-100">Latest posts</h3>
+        <a
+          href="/posts"
+          class="inline-block px-4 py-2 text-sm rounded underline decoration-dashed underline-offset-4 hover:text-yellow-300 transition z-10"
+        >
+          See all posts
+        </a>
+      </header>
+
+      <section
+        class="flex flex-col gap-4 md:flex-row md:flex-wrap md:justify-center md:items-center"
+      >
+        {
+          posts.length !== 0 &&
+            posts
+              .slice(0, 3)
+              .map((post) => (
+                <PostCard
+                  publishedAt={post.data.pubDate}
+                  title={post.data.title}
+                  description={post.data.description}
+                  slug={post.id}
+                />
+              ))
+        }
+      </section>
+    </article>
+
+    <article class="flex flex-col gap-8">
+      <header class="flex w-full flex-row justify-between gap-2">
+        <h1 class="text-lg text-neutral-100">
+          Apps & Projects ({projects.length})
+        </h1>
+      </header>
+      <section class="flex flex-col gap-4">
+        {
+          projects.length !== 0 &&
+            projects.map((project) => <Cards {...project} />)
+        }
+      </section>
+    </article>
+    
+    <article class ="flex flex-col gap-8 pt-15">
+      <header class="flex w-full flex-row justify-between gap-2">
+        <h1 class="text-lg text-neutral-100">
+          Need An Engineer?
+        </h1>
+      </header>
+      
+        <ContactSection client:load/>
+      
+    </article>
+  </main>
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import "../styles/global.css";
+import "../styles/markdownStyles.css";
+import Navbar from "../components/Navbar.astro";
+import BlurCircle from "../components/shared/BlurCircle.astro";
+const { pageTitle, description, pubDate, image } = Astro.props;
+
+const formatDate = (date: Date) => {
+  const d = new Date(date);
+  const day = d.getDate().toString().padStart(2, "0");
+  const month = d.toLocaleString("en-US", { month: "long" });
+  const year = d.getFullYear();
+  return `${month} ${day}, ${year}`;
+};
+
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/andy.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+  />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="bg-midnightteal text-neutral-300 mx-auto font-roboto flex min-h-screen max-w-5xl flex-col gap-8 px-10 py-3 text-sm md:gap-10 md:py-10">
+    <Navbar />
+    <BlurCircle position="top" color="huntergreen" />
+    <BlurCircle position="bottom" color="seafoamgreen" />
+    <BlurCircle position="top" color="amber" />
+
+    <header class="w-full mb-10">
+      <h1 class="text-4xl font-bold tracking-tight text-white">{pageTitle}</h1>
+      {description && <p class="mt-2 text-lg italic text-gray-300">{description}</p>}
+      {pubDate && (
+        <p class="mt-1 text-sm text-yellow-400">{formatDate(pubDate)}</p>
+      )}
+      {image?.url && (
+        <img
+          src={image.url.src}
+          alt={image.alt ?? pageTitle}
+          class="mt-6 w-max-xl max-h-[400px] object-cover rounded-lg shadow-lg"
+        />
+      )}
+    </header>
+
+    <main class="text-neutral-400 prose prose-invert prose-lg max-w-none leading-relaxed [&>p]:my-6 [&>h2]:mt-10 [&>h2]:mb-4 [&>h3]:mt-8 [&>h3]:mb-3">
+      <slot />
+    </main>    
+  </body>
+</html>

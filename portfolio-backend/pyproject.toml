@@ -1,0 +1,30 @@
+[project]
+name = "portfolio-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.17.2",
+    "argon2-cffi>=25.1.0",
+    "dotenv>=0.9.9",
+    "fastapi[standard]>=0.128.0",
+    "gunicorn>=23.0.0",
+    "passlib[argon2,bcrypt]>=1.7.4",
+    "pymysql>=1.1.2",
+    "python-jose[cryptography]>=3.5.0",
+    "sqlalchemy>=2.0.45",
+    "sqlmodel>=0.0.31",
+    "python-multipart>=0.0.9",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+exclude = ["alembic*", "mysql*"]
+
